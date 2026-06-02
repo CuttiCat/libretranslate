@@ -1,6 +1,6 @@
-# @moontalk/libretranslate
+# @cutticat/libretranslate
 
-Библиотека для работы с API LibreTranslate в проекте MoonTalk.
+Библиотека для работы с API LibreTranslate в проекте CuttiCat.
 
 ## Содержание
 
@@ -13,18 +13,18 @@
 
 ## Обзор
 
-Библиотека предоставляет функцию `translate` для перевода текста через API LibreTranslate. Поддерживает автоопределение языка, альтернативные переводы, кастомный baseUrl и API-ключ. Использует Zod для валидации ответов и типы из `@moontalk/types`.
+Библиотека предоставляет функцию `translate` для перевода текста через API LibreTranslate. Поддерживает автоопределение языка, альтернативные переводы, кастомный baseUrl и API-ключ. Использует Zod для валидации ответов и типы из `@cutticat/types`.
 
 ## Установка
 
 ```bash
-pnpm i @moontalk/libretranslate
+pnpm i @cutticat/libretranslate
 ```
 
 ## Быстрый старт
 
 ```typescript
-import { translate } from "@moontalk/libretranslate"
+import { translate } from "@cutticat/libretranslate"
 
 const result = await translate({
   text: "Hello, world!",

@@ -1,4 +1,4 @@
-import type { DeepReadonly } from "@moontalk/types"
+import type { DeepReadonly } from "@cutticat/types"
 import type { TranslationOptions } from "./types/TranslationOptions.js"
 import { TranslateResponseSchema, type TranslateResponse } from "./schemas/TranslateResponse.js"
 import { defaultBaseUrl } from "./constants.js"

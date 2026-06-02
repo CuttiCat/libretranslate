@@ -1,6 +1,6 @@
-# Структура @moontalk/libretranslate
+# Структура @cutticat/libretranslate
 
-> Организация файлов и директорий библиотеки работы с LibreTranslate MoonTalk
+> Организация файлов и директорий библиотеки работы с LibreTranslate CuttiCat
 
 ## Содержание
 
@@ -10,7 +10,7 @@
 
 ## Обзор
 
-`@moontalk/libretranslate` — standalone-библиотека для работы с API LibreTranslate (перевод текста). Собирается в ESM-модуль через tsdown. Исходники в `lib/`, тесты в `tests/`, артефакты — в `dist/`.
+`@cutticat/libretranslate` — standalone-библиотека для работы с API LibreTranslate (перевод текста). Собирается в ESM-модуль через tsdown. Исходники в `lib/`, тесты в `tests/`, артефакты — в `dist/`.
 
 ## Корневая директория
 

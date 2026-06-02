@@ -1,4 +1,4 @@
-# Скрипты @moontalk/libretranslate
+# Скрипты @cutticat/libretranslate
 
 > Документация по скриптам [`package.json`](../package.json) библиотеки работы с LibreTranslate
 

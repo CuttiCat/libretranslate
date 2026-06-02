@@ -1,4 +1,4 @@
-import type { FullyUndefinable } from "@moontalk/types"
+import type { FullyUndefinable } from "@cutticat/types"
 import type { TranslationFormat } from "./TranslationFormat.js"
 
 /** Параметры запроса перевода. */

@@ -1,23 +1,23 @@
 import type { FullyUndefinable } from "@cutticat/types"
 import type { TranslationFormat } from "./TranslationFormat.js"
 
-/** Параметры запроса перевода. */
+/** Translation request parameters. */
 export type TranslationOptions = {
-  /** Текст для перевода. */
+  /** Text to translate. */
   text: string
-  /** Код исходного языка (например, "en", "ru") или "auto" для автоопределения. */
+  /** Source language code (e.g. "en", "ru") or "auto" for auto-detection. */
   source: string
-  /** Код целевого языка (например, "en", "ru"). */
+  /** Target language code (e.g. "en", "ru"). */
   target: string
 } & FullyUndefinable<{
-  /** Формат текста: "text" (по умолчанию) или "html" для разметки. */
+  /** Text format: "text" (default) or "html" for markup. */
   format: TranslationFormat
-  /** Количество альтернативных переводов. */
+  /** Number of alternative translations. */
   alternatives: number
-  /** Базовый URL экземпляра API LibreTranslate. */
+  /** Base URL of the LibreTranslate API instance. */
   baseUrl: string
-  /** API-ключ (обязателен для libretranslate.com; опционален для self-hosted). */
+  /** API key (required for libretranslate.com; optional for self-hosted). */
   apiKey: string
-  /** Функция fetch для HTTP-запросов (по умолчанию globalThis.fetch; для тестов можно передать мок). */
+  /** fetch function for HTTP requests (defaults to globalThis.fetch; pass a mock for tests). */
   fetch: typeof globalThis.fetch
 }>

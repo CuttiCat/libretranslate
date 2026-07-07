@@ -1,2 +1,2 @@
-/** URL по умолчанию для API LibreTranslate. */
+/** Default URL for the LibreTranslate API. */
 export const defaultBaseUrl = "https://libretranslate.com"

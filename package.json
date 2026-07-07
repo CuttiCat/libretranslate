@@ -1,12 +1,23 @@
 {
   "name": "@cutticat/libretranslate",
   "publishConfig": {
-    "registry": "https://registry.gitflic.ru/company/cutticat/package/-/npm/",
-    "access": "restricted"
+    "access": "public"
   },
   "version": "1.0.0",
   "description": "CuttiCat library for working with LibreTranslate",
   "author": "Maksim Victorovich Fomin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitflic.ru/project/cutticat-npm/libretranslate.git"
+  },
+  "keywords": [
+    "libretranslate",
+    "translation",
+    "i18n",
+    "localization",
+    "api-client",
+    "cutticat"
+  ],
   "type": "module",
   "packageManager": "pnpm@10.17.0",
   "engines": {

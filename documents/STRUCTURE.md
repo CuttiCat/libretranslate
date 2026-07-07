@@ -1,31 +1,31 @@
-# Структура @cutticat/libretranslate
+# @cutticat/libretranslate Structure
 
-> Организация файлов и директорий библиотеки работы с LibreTranslate CuttiCat
+> File and directory organization for the CuttiCat LibreTranslate library
 
-## Содержание
+## Table of Contents
 
-- [Обзор](#обзор)
-- [Корневая директория](#корневая-директория)
-- [Конфигурация](#конфигурация)
+- [Overview](#overview)
+- [Root Directory](#root-directory)
+- [Configuration](#configuration)
 
-## Обзор
+## Overview
 
-`@cutticat/libretranslate` — standalone-библиотека для работы с API LibreTranslate (перевод текста). Собирается в ESM-модуль через tsdown. Исходники в `lib/`, тесты в `tests/`, артефакты — в `dist/`.
+`@cutticat/libretranslate` is a standalone library for working with the LibreTranslate API (text translation). Built as an ESM module via tsdown. Source in `lib/`, tests in `tests/`, artifacts in `dist/`.
 
-## Корневая директория
+## Root Directory
 
 ```txt
 libretranslate/
-├── lib/                     # Исходный код библиотеки
-├── tests/                   # Тесты
-├── documents/               # Документация (SCRIPTS.md, STYLE_GUIDE.md, STRUCTURE.md)
-├── dist/                    # Артефакты сборки (генерируется)
+├── lib/                     # Library source code
+├── tests/                   # Tests
+├── documents/               # Documentation (SCRIPTS.md, STYLE_GUIDE.md, STRUCTURE.md)
+├── dist/                    # Build artifacts (generated)
 ├── package.json
 ├── pnpm-workspace.yaml
-├── tsconfig.json            # Конфигурация TypeScript
-├── tsconfig.build.json      # Конфигурация для сборки
-├── tsdown.config.ts         # Конфигурация tsdown
-├── biome.json               # Линтер и форматтер Biome
+├── tsconfig.json            # TypeScript configuration
+├── tsconfig.build.json      # Build configuration
+├── tsdown.config.ts         # tsdown configuration
+├── biome.json               # Biome linter and formatter
 ├── gitflic-ci.yaml
 ├── .editorconfig
 ├── .gitignore
@@ -36,9 +36,9 @@ libretranslate/
 └── README.md
 ```
 
-## Конфигурация
+## Configuration
 
-- **tsconfig.json** — конфигурация TypeScript (включает `lib/` и `tests/`)
-- **tsconfig.build.json** — расширяет tsconfig, только `lib/` для сборки
-- **tsdown.config.ts** — сборка из `lib/index.ts` в `dist/`, ESM + d.ts
-- **biome.json** — форматирование и линтинг
+- **tsconfig.json** — TypeScript configuration (includes `lib/` and `tests/`)
+- **tsconfig.build.json** — extends tsconfig, only `lib/` for build
+- **tsdown.config.ts** — build from `lib/index.ts` to `dist/`, ESM + d.ts
+- **biome.json** — formatting and linting

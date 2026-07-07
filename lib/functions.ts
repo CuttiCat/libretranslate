@@ -4,11 +4,11 @@ import { TranslateResponseSchema, type TranslateResponse } from "./schemas/Trans
 import { defaultBaseUrl } from "./constants.js"
 
 /**
- * Переводит текст через API LibreTranslate.
+ * Translates text via the LibreTranslate API.
  *
- * @param options — параметры перевода
- * @returns Promise с ответом перевода
- * @throws {Error} При ошибке запроса (в сообщении указан HTTP-статус)
+ * @param options — translation parameters
+ * @returns Promise with translation response
+ * @throws {Error} On request failure (HTTP status included in message)
  *
  * @example
  * ```typescript
@@ -22,7 +22,7 @@ import { defaultBaseUrl } from "./constants.js"
  *
  * @example
  * ```typescript
- * // С автоопределением языка
+ * // With language auto-detection
  * const result = await translate({
  *   text: "Bonjour",
  *   source: "auto",
@@ -34,7 +34,7 @@ import { defaultBaseUrl } from "./constants.js"
  *
  * @example
  * ```typescript
- * // С кастомным API и ключом
+ * // With custom API and key
  * const result = await translate({
  *   text: "Hello",
  *   source: "en",
@@ -46,7 +46,7 @@ import { defaultBaseUrl } from "./constants.js"
  *
  * @example
  * ```typescript
- * // С кастомным fetch (например, для тестов или прокси)
+ * // With custom fetch (e.g. for tests or proxy)
  * const result = await translate({
  *   text: "Hello",
  *   source: "en",
@@ -57,7 +57,7 @@ import { defaultBaseUrl } from "./constants.js"
  *
  * @example
  * ```typescript
- * // С альтернативными переводами
+ * // With alternative translations
  * const result = await translate({
  *   text: "Hello",
  *   source: "en",

@@ -1,27 +1,27 @@
 # @cutticat/libretranslate
 
-Библиотека для работы с API LibreTranslate в проекте CuttiCat.
+Library for working with the LibreTranslate API.
 
-## Содержание
+## Table of Contents
 
-- [Обзор](#обзор)
-- [Установка](#установка)
-- [Быстрый старт](#быстрый-старт)
+- [Overview](#overview)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
 - [API](#api)
-- [Документация](#документация)
-- [Требования](#требования)
+- [Documentation](#documentation)
+- [Requirements](#requirements)
 
-## Обзор
+## Overview
 
-Библиотека предоставляет функцию `translate` для перевода текста через API LibreTranslate. Поддерживает автоопределение языка, альтернативные переводы, кастомный baseUrl и API-ключ. Использует Zod для валидации ответов и типы из `@cutticat/types`.
+The library provides the `translate` function for translating text via the LibreTranslate API. Supports language auto-detection, alternative translations, custom baseUrl and API key. Uses Zod for response validation and types from `@cutticat/types`.
 
-## Установка
+## Installation
 
 ```bash
 pnpm i @cutticat/libretranslate
 ```
 
-## Быстрый старт
+## Quick Start
 
 ```typescript
 import { translate } from "@cutticat/libretranslate"
@@ -34,7 +34,7 @@ const result = await translate({
 console.log(result.translatedText) // "Привет, мир!"
 ```
 
-С автоопределением языка:
+With language auto-detection:
 
 ```typescript
 const result = await translate({
@@ -48,32 +48,33 @@ console.log(result.detectedLanguage) // { code: "fr", confidence: 0.95 }
 
 ## API
 
-### Функции
+### Functions
 
-- `translate(options)` — переводит текст через API LibreTranslate; возвращает `Promise<TranslateResponse>`; выбрасывает `Error` при ошибке запроса
+- `translate(options)` — translates text via the LibreTranslate API; returns `Promise<TranslateResponse>`; throws `Error` on request failure
 
-### Типы
+### Types
 
-- `TranslationOptions` — параметры перевода (`text`, `source`, `target`, `format?`, `alternatives?`, `baseUrl?`, `apiKey?`, `fetch?`)
+- `TranslationOptions` — translation parameters (`text`, `source`, `target`, `format?`, `alternatives?`, `baseUrl?`, `apiKey?`, `fetch?`)
 - `TranslationFormat` — `"text"` | `"html"`
-- `TranslateResponse` — ответ (`translatedText`, `detectedLanguage?`, `alternatives?`)
-- `DetectedLanguage` — информация об определённом языке (`code`, `confidence`)
+- `TranslateResponse` — response (`translatedText`, `detectedLanguage?`, `alternatives?`)
+- `DetectedLanguage` — detected language info (`code`, `confidence`)
 
-### Константы
+### Constants
 
-- `defaultBaseUrl` — URL по умолчанию (`https://libretranslate.com`)
+- `defaultBaseUrl` — default URL (`https://libretranslate.com`)
 
-## Документация
+## Documentation
 
-Подробная документация:
+Detailed documentation:
 
-- [Структура проекта](documents/STRUCTURE.md)
-- [Скрипты](documents/SCRIPTS.md)
-- [Руководство по стилю](documents/STYLE_GUIDE.md)
+- [Project structure](documents/STRUCTURE.md)
+- [Scripts](documents/SCRIPTS.md)
+- [Style guide](documents/STYLE_GUIDE.md)
+- [Contributing](documents/CONTRIBUTING.md)
 
-Полная документация API доступна в JSDoc-комментариях. Используйте автодополнение IDE для просмотра.
+Full API documentation is available in JSDoc comments. Use IDE autocomplete to browse it.
 
-## Требования
+## Requirements
 
 - Node.js >= 22.0.0
 - pnpm >= 10.17.0

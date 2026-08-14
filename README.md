@@ -13,7 +13,9 @@ Library for working with the LibreTranslate API.
 
 ## Overview
 
-The library provides the `translate` function for translating text via the LibreTranslate API. Supports language auto-detection, alternative translations, custom baseUrl and API key. Uses Zod for response validation and types from `@cutticat/types`.
+The library provides the `translate` function for translating text via the LibreTranslate API.
+Supports language auto-detection, alternative translations, custom baseUrl and API key. Uses Zod for
+response validation and types from `@cutticat/types`.
 
 ## Installation
 
@@ -50,11 +52,13 @@ console.log(result.detectedLanguage) // { code: "fr", confidence: 0.95 }
 
 ### Functions
 
-- `translate(options)` — translates text via the LibreTranslate API; returns `Promise<TranslateResponse>`; throws `Error` on request failure
+- `translate(options)` — translates text via the LibreTranslate API; returns
+  `Promise<TranslateResponse>`; throws `Error` on request failure
 
 ### Types
 
-- `TranslationOptions` — translation parameters (`text`, `source`, `target`, `format?`, `alternatives?`, `baseUrl?`, `apiKey?`, `fetch?`)
+- `TranslationOptions` — translation parameters (`text`, `source`, `target`, `format?`,
+  `alternatives?`, `baseUrl?`, `apiKey?`, `fetch?`)
 - `TranslationFormat` — `"text"` | `"html"`
 - `TranslateResponse` — response (`translatedText`, `detectedLanguage?`, `alternatives?`)
 - `DetectedLanguage` — detected language info (`code`, `confidence`)

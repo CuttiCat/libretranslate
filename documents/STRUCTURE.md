@@ -10,31 +10,35 @@
 
 ## Overview
 
-`@cutticat/libretranslate` is a standalone library for working with the LibreTranslate API (text translation). Built as an ESM module via tsdown. Source in `lib/`, tests in `tests/`, artifacts in `dist/`.
+`@cutticat/libretranslate` is a standalone library for working with the LibreTranslate API (text
+translation). Built as an ESM module via tsdown. Source in `lib/`, tests in `tests/`, artifacts in
+`dist/`.
 
 ## Root Directory
 
-```txt
-libretranslate/
-├── lib/                     # Library source code
-├── tests/                   # Tests
-├── documents/               # Documentation (SCRIPTS.md, STYLE_GUIDE.md, STRUCTURE.md)
-├── dist/                    # Build artifacts (generated)
-├── package.json
-├── pnpm-workspace.yaml
-├── tsconfig.json            # TypeScript configuration
-├── tsconfig.build.json      # Build configuration
-├── tsdown.config.ts         # tsdown configuration
-├── biome.json               # Biome linter and formatter
-├── gitflic-ci.yaml
-├── .editorconfig
-├── .gitignore
-├── .cursorignore
-├── .gitattributes
-├── .npmrc
-├── LICENSE.txt
-└── README.md
-```
+- `libretranslate/`
+  - `lib/` — Library source code
+  - `tests/` — Tests
+  - `documents/` — Documentation (SCRIPTS.md, STYLE_GUIDE.md, STRUCTURE.md)
+  - `dist/` — Build artifacts (generated)
+  - `package.json`
+  - `pnpm-workspace.yaml`
+  - `tsconfig.json` — TypeScript configuration
+  - `tsconfig.build.json` — Build configuration
+  - `tsdown.config.ts` — tsdown configuration
+  - `biome.json` — Biome linter and formatter
+  - `.markdownlint.json`
+  - `gitflic-ci.yaml`
+  - `.editorconfig`
+  - `.vscode/`
+    - `settings.json` — shared editor settings
+    - `extensions.json` — recommended VS Code / Cursor extensions
+  - `.gitignore`
+  - `.cursorignore`
+  - `.gitattributes`
+  - `.npmrc`
+  - `LICENSE.txt`
+  - `README.md`
 
 ## Configuration
 
@@ -42,3 +46,7 @@ libretranslate/
 - **tsconfig.build.json** — extends tsconfig, only `lib/` for build
 - **tsdown.config.ts** — build from `lib/index.ts` to `dist/`, ESM + d.ts
 - **biome.json** — formatting and linting
+- **.markdownlint.json** — Markdown line length **100** (MD013); see
+  [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
+- **.vscode/settings.json** — shared VS Code / Cursor settings
+- **.vscode/extensions.json** — Biome + markdownlint recommendations

@@ -17,7 +17,7 @@ Scripts are used for development, building, and code quality checks for the Libr
 
 ## Requirements
 
-- **Node.js**: >= 22.0.0
+- **Node.js**: >= 22.18.0
 - **pnpm**: >= 10.17.0
 
 ## Build

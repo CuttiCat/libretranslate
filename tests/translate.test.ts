@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert"
-import { translate } from "@/functions.js"
+import { translate } from "#/functions.ts"
 
 test("translate function exists and is callable", () => {
   assert.strictEqual(typeof translate, "function")

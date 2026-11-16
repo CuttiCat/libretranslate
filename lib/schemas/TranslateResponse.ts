@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { DetectedLanguageSchema } from "./DetectedLanguage.js"
+import { DetectedLanguageSchema } from "./DetectedLanguage.ts"
 
 /** Translation response schema. */
 export const TranslateResponseSchema = z.object({

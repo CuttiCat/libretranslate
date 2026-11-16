@@ -32,21 +32,24 @@ translation). Built as an ESM module via tsdown. Source in `lib/`, tests in `tes
   - `.editorconfig`
   - `.vscode/`
     - `settings.json` — shared editor settings
-    - `extensions.json` — recommended VS Code / Cursor extensions
+    - `extensions.json` — recommended VS Code extensions
   - `.gitignore`
-  - `.cursorignore`
   - `.gitattributes`
-  - `.npmrc`
   - `LICENSE.txt`
   - `README.md`
 
 ## Configuration
 
-- **tsconfig.json** — TypeScript configuration (includes `lib/` and `tests/`)
-- **tsconfig.build.json** — extends tsconfig, only `lib/` for build
+- **package.json** `imports` — subpath import `#/*` → `./lib/*`; tests import the code under
+  test through it
+- **tsconfig.json** — TypeScript 7 for `lib/` and `tests/`; `.ts` import extensions and erasable
+  syntax only, so Node.js runs the sources as is; `lib` matches the `engines.node` floor
+- **tsconfig.build.json** — extends tsconfig, only `lib/` for build; `isolatedDeclarations` is
+  off because of the exported zod schemas
 - **tsdown.config.ts** — build from `lib/index.ts` to `dist/`, ESM + d.ts
-- **biome.json** — formatting and linting
+- **biome.json** — formatting and linting (Markdown formatter off)
+- **pnpm-workspace.yaml** — pnpm dependency permissions; tsdown agent skills are denied
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
   [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
-- **.vscode/settings.json** — shared VS Code / Cursor settings
-- **.vscode/extensions.json** — Biome + markdownlint recommendations
+- **.vscode/settings.json** — shared VS Code settings
+- **.vscode/extensions.json** — Biome, markdownlint and TypeScript 7 recommendations

@@ -1,5 +1,5 @@
 import type { FullyUndefinable } from "@cutticat/types"
-import type { TranslationFormat } from "./TranslationFormat.js"
+import type { TranslationFormat } from "./TranslationFormat.ts"
 
 /** Translation request parameters. */
 export type TranslationOptions = {

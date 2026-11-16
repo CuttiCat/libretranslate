@@ -1,5 +1,5 @@
-export * from "./schemas/index.js"
-export * from "./types/index.js"
+export * from "./schemas/index.ts"
+export * from "./types/index.ts"
 
-export * from "./constants.js"
-export * from "./functions.js"
+export * from "./constants.ts"
+export * from "./functions.ts"

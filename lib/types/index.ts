@@ -1,2 +1,2 @@
-export * from "./TranslationFormat.js"
-export * from "./TranslationOptions.js"
+export * from "./TranslationFormat.ts"
+export * from "./TranslationOptions.ts"

@@ -1,4 +1,8 @@
 {
   "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Off: the exported zod schemas would need hand-written z.ZodObject<…> types
+    "isolatedDeclarations": false
+  },
   "include": ["./lib/**/*"]
 }

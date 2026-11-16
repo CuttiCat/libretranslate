@@ -1,7 +1,7 @@
 import type { DeepReadonly } from "@cutticat/types"
-import type { TranslationOptions } from "./types/TranslationOptions.js"
-import { TranslateResponseSchema, type TranslateResponse } from "./schemas/TranslateResponse.js"
-import { defaultBaseUrl } from "./constants.js"
+import type { TranslationOptions } from "./types/TranslationOptions.ts"
+import { TranslateResponseSchema, type TranslateResponse } from "./schemas/TranslateResponse.ts"
+import { defaultBaseUrl } from "./constants.ts"
 
 /**
  * Translates text via the LibreTranslate API.

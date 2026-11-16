@@ -48,17 +48,31 @@ console.log(result.translatedText) // "Hello"
 console.log(result.detectedLanguage) // { code: "fr", confidence: 0.95 }
 ```
 
+With cancellation: `signal` goes to `fetch`, and an aborted request rejects with `signal.reason`.
+For a timeout pass `AbortSignal.timeout(ms)`; combine it with your own signal through
+`AbortSignal.any`:
+
+```typescript
+const result = await translate({
+  text: "Hello",
+  source: "en",
+  target: "ru",
+  signal: AbortSignal.any([request.signal, AbortSignal.timeout(10_000)]),
+})
+```
+
 ## API
 
 ### Functions
 
 - `translate(options)` — translates text via the LibreTranslate API; returns
-  `Promise<TranslateResponse>`; throws `Error` on request failure
+  `Promise<TranslateResponse>`; throws `Error` on request failure and rejects with
+  `signal.reason` when `signal` aborts
 
 ### Types
 
 - `TranslationOptions` — translation parameters (`text`, `source`, `target`, `format?`,
-  `alternatives?`, `baseUrl?`, `apiKey?`, `fetch?`)
+  `alternatives?`, `baseUrl?`, `apiKey?`, `fetch?`, `signal?`)
 - `TranslationFormat` — `"text"` | `"html"`
 - `TranslateResponse` — response (`translatedText`, `detectedLanguage?`, `alternatives?`)
 - `DetectedLanguage` — detected language info (`code`, `confidence`)

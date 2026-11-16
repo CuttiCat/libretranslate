@@ -20,4 +20,10 @@ export type TranslationOptions = {
   apiKey: string
   /** fetch function for HTTP requests (defaults to globalThis.fetch; pass a mock for tests). */
   fetch: typeof globalThis.fetch
+  /**
+   * Cancels the request. Passed to `fetch`; once aborted, `translate` rejects with
+   * `signal.reason`. For a timeout pass `AbortSignal.timeout(ms)`, combined with other signals
+   * through `AbortSignal.any`.
+   */
+  signal: AbortSignal
 }>

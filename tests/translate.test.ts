@@ -423,3 +423,88 @@ test("translate validates response schema", async () => {
   assert.strictEqual(result.translatedText, "Test")
   assert.strictEqual("invalidField" in result, false)
 })
+
+test("translate rejects with the signal reason when aborted before the call", async () => {
+  let called = false
+  const mockFetch = async () => {
+    called = true
+    return new Response(JSON.stringify({ translatedText: "Test" }), { status: 200 })
+  }
+  const reason = new Error("cancelled by caller")
+
+  await assert.rejects(
+    translate({
+      text: "test",
+      source: "en",
+      target: "ru",
+      fetch: mockFetch,
+      signal: AbortSignal.abort(reason),
+    }),
+    error => error === reason
+  )
+  assert.strictEqual(called, false)
+})
+
+test("translate rejects with the signal reason when aborted mid-request", async () => {
+  const controller = new AbortController()
+  const reason = new Error("cancelled by caller")
+  const promise = translate({
+    text: "test",
+    source: "en",
+    target: "ru",
+    fetch: hangingFetch,
+    signal: controller.signal,
+  })
+
+  controller.abort(reason)
+
+  await assert.rejects(promise, error => error === reason)
+})
+
+test("translate rejects with TimeoutError when AbortSignal.timeout fires", async () => {
+  await assert.rejects(
+    translate({
+      text: "test",
+      source: "en",
+      target: "ru",
+      fetch: hangingFetch,
+      signal: AbortSignal.timeout(10),
+    }),
+    { name: "TimeoutError" }
+  )
+})
+
+test("translate passes the signal to fetch", async () => {
+  let receivedSignal: AbortSignal | null | undefined
+  const mockFetch = async (_input: string | URL | Request, init?: RequestInit) => {
+    receivedSignal = init?.signal
+    return new Response(JSON.stringify({ translatedText: "Test" }), { status: 200 })
+  }
+  const controller = new AbortController()
+
+  await translate({
+    text: "test",
+    source: "en",
+    target: "ru",
+    fetch: mockFetch,
+    signal: controller.signal,
+  })
+
+  assert.strictEqual(receivedSignal, controller.signal)
+})
+
+/**
+ * Fetch mock that never responds and rejects with `signal.reason` once the signal aborts.
+ *
+ * @param _input - Request target, ignored.
+ * @param init - Request options; only `signal` is used.
+ * @returns Promise that settles only on abort.
+ */
+function hangingFetch(_input: string | URL | Request, init?: RequestInit): Promise<Response> {
+  return new Promise((_resolve, reject) => {
+    const signal = init?.signal
+    if (signal == null) return
+    signal.throwIfAborted()
+    signal.addEventListener("abort", () => reject(signal.reason), { once: true })
+  })
+}

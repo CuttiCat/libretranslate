@@ -9,6 +9,8 @@ import { defaultBaseUrl } from "./constants.ts"
  * @param options — translation parameters
  * @returns Promise with translation response
  * @throws {Error} On request failure (HTTP status included in message)
+ * @throws {DOMException} When `signal` is aborted before or during the request: rejects with
+ * `signal.reason`, which is an `AbortError` or `TimeoutError` unless the caller set its own reason
  *
  * @example
  * ```typescript
@@ -57,6 +59,17 @@ import { defaultBaseUrl } from "./constants.ts"
  *
  * @example
  * ```typescript
+ * // Cancelled after 10 seconds
+ * const result = await translate({
+ *   text: "Hello",
+ *   source: "en",
+ *   target: "ru",
+ *   signal: AbortSignal.timeout(10_000)
+ * })
+ * ```
+ *
+ * @example
+ * ```typescript
  * // With alternative translations
  * const result = await translate({
  *   text: "Hello",
@@ -76,6 +89,7 @@ export async function translate({
   apiKey,
   baseUrl = defaultBaseUrl,
   fetch = globalThis.fetch,
+  signal,
 }: DeepReadonly<TranslationOptions>): Promise<TranslateResponse> {
   // Validation
 
@@ -96,11 +110,14 @@ export async function translate({
 
   // Request sending
 
+  signal?.throwIfAborted()
+
   const url = new URL("/translate", baseUrl)
   const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    signal: signal ?? null,
   })
 
   // Response processing

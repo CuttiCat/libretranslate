@@ -18,7 +18,22 @@ translation). Built as an ESM module via tsdown. Source in `lib/`, tests in `tes
 
 - `libretranslate/`
   - `lib/` — Library source code
-  - `tests/` — Tests
+    - `index.ts` — public barrel
+    - `LibreTranslateClient.ts` — the client class and the options of its methods
+    - `types.ts` — `Translation`, the result type the client builds itself, and
+      `LibreTranslateEndpoint`
+    - `errors/` — `LibreTranslateError` with its factories
+    - `schemas/` — public zod schemas of the wire format, one file per schema with the inferred
+      type, and a barrel in each folder
+      - `common/` — building blocks shared by bodies: `TranslationFormat`, `Language`,
+        `LanguageDetection`
+      - `requests/` — request bodies of `/translate` and `/detect`
+      - `responses/` — response bodies of every endpoint, and the error body
+  - `tests/` — Tests, mirroring `lib/`
+    - `LibreTranslateClient.test.ts` — client against a mock `fetch` with bodies taken from the
+      LibreTranslate server source
+    - `errors/`, `schemas/` — error factories and schemas, in the folders of `lib/`
+    - `types.test.ts` — type assertions and `@ts-expect-error` checks of the public types
   - `documents/` — Documentation (SCRIPTS.md, STYLE_GUIDE.md, STRUCTURE.md)
   - `dist/` — Build artifacts (generated)
   - `package.json`

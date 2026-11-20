@@ -32,8 +32,9 @@ pnpm run build
 **Command**: `tsc -p ./tsconfig.build.json && tsdown`
 **Output**: Files in `dist/` (index.js, index.d.ts, source maps). tsdown clears the output before
 each build, so there is no separate `clean` script.
-**Types**: `isolatedDeclarations` is off in `tsconfig.build.json`: the exported zod schemas would
-need hand-written `z.ZodObject<…>` types. tsdown emits `.d.ts` through the TypeScript compiler.
+**Types**: `isolatedDeclarations` is off in `tsconfig.build.json`: the exported zod schemas
+would need hand-written `z.ZodObject<…>` types. tsdown emits `.d.ts` through the TypeScript
+compiler.
 
 ## Packing
 
@@ -67,7 +68,8 @@ pnpm run postpack
 ## Testing
 
 Tests run on Node.js native type stripping, without a loader. They import the code under test
-through the `#/*` subpath import (`#/functions.ts`), which `package.json` maps to `./lib/*`.
+through the `#/*` subpath import (`#/LibreTranslateClient.ts`), which `package.json` maps to
+`./lib/*`.
 
 ### `test`
 

@@ -1,19 +1,19 @@
 import type { z } from "zod"
 import type { FullyUndefinable } from "@cutticat/types"
 import { LibreTranslateError } from "./errors/LibreTranslateError.ts"
-import type { DetectRequest } from "./schemas/requests/DetectRequest.ts"
-import { DetectResponseSchema } from "./schemas/responses/DetectResponse.ts"
-import { ErrorResponseSchema } from "./schemas/responses/ErrorResponse.ts"
 import type { Language } from "./schemas/common/Language.ts"
 import type { LanguageDetection } from "./schemas/common/LanguageDetection.ts"
-import { LanguagesResponseSchema } from "./schemas/responses/LanguagesResponse.ts"
-import { TranslateBatchResponseSchema } from "./schemas/responses/TranslateBatchResponse.ts"
+import type { TranslationFormat } from "./schemas/common/TranslationFormat.ts"
+import type { DetectRequest } from "./schemas/requests/DetectRequest.ts"
 import {
   type TranslateRequest,
   TranslateRequestSchema,
 } from "./schemas/requests/TranslateRequest.ts"
+import { DetectResponseSchema } from "./schemas/responses/DetectResponse.ts"
+import { ErrorResponseSchema } from "./schemas/responses/ErrorResponse.ts"
+import { LanguagesResponseSchema } from "./schemas/responses/LanguagesResponse.ts"
+import { TranslateBatchResponseSchema } from "./schemas/responses/TranslateBatchResponse.ts"
 import { TranslateResponseSchema } from "./schemas/responses/TranslateResponse.ts"
-import type { TranslationFormat } from "./schemas/common/TranslationFormat.ts"
 import type { LibreTranslateEndpoint, Translation } from "./types.ts"
 
 /** Options for the {@link LibreTranslateClient} constructor. */

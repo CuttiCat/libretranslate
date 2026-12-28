@@ -1,9 +1,9 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { LibreTranslateError } from "#/errors/LibreTranslateError.ts"
+import { LibreTranslateClient } from "#/LibreTranslateClient.ts"
 import { DetectRequestSchema } from "#/schemas/requests/DetectRequest.ts"
 import { TranslateRequestSchema } from "#/schemas/requests/TranslateRequest.ts"
-import { LibreTranslateClient } from "#/LibreTranslateClient.ts"
 
 // Response bodies below follow libretranslate/app.py of LibreTranslate 1.x. A 500 carries the
 // generic description of Flask, since the handler re-raises before its own abort(500)
